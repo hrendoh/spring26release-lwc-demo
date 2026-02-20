@@ -1,0 +1,82 @@
+<template>
+  <lightning-card title="Complex Template Expressions Demo (Beta)" icon-name="custom:custom63">
+
+    <!-- Ternary Operator -->
+    <div class="slds-p-around_medium">
+      <h2 class="slds-text-heading_small slds-m-bottom_x-small">1. Ternary Operator</h2>
+      <p class="slds-m-bottom_x-small">
+        <code>{isLoggedIn ? 'Welcome back!' : 'Please log in'}</code>
+      </p>
+      <div class="slds-box slds-m-bottom_x-small">
+        <p>{isLoggedIn ? 'Welcome back!' : 'Please log in'}</p>
+      </div>
+      <lightning-button
+        label="Toggle Login"
+        onclick="{toggleLogin}"
+        variant="brand"
+      ></lightning-button>
+    </div>
+
+    <hr />
+
+    <!-- Optional Chaining + Nullish Coalescing -->
+    <div class="slds-p-around_medium">
+      <h2 class="slds-text-heading_small slds-m-bottom_x-small">2. Optional Chaining + Nullish Coalescing</h2>
+      <p class="slds-m-bottom_x-small">
+        <code>{user?.profile?.settings?.theme ?? 'default'}</code>
+      </p>
+      <div class="slds-box slds-m-bottom_x-small">
+        <p>User theme: {user?.profile?.settings?.theme ?? 'default'}</p>
+      </div>
+      <p class="slds-m-bottom_x-small">
+        <code>{userWithoutTheme?.profile?.settings?.theme ?? 'default'}</code>
+      </p>
+      <div class="slds-box">
+        <p>User without theme set: {userWithoutTheme?.profile?.settings?.theme ?? 'default'}</p>
+      </div>
+    </div>
+
+    <hr />
+
+    <!-- Array Methods -->
+    <div class="slds-p-around_medium">
+      <h2 class="slds-text-heading_small slds-m-bottom_x-small">3. Array Methods</h2>
+      <p class="slds-m-bottom_x-small">
+        <code>{items.filter(item => item.inStock).length}</code>
+      </p>
+      <div class="slds-box">
+        <p>Total items: {items.length}</p>
+        <p>In-stock items: {items.filter(item => item.inStock).length}</p>
+      </div>
+    </div>
+
+    <hr />
+
+    <!-- Inline Event Handlers -->
+    <div class="slds-p-around_medium">
+      <h2 class="slds-text-heading_small slds-m-bottom_x-small">4. Inline Event Handlers</h2>
+      <p class="slds-m-bottom_x-small">
+        <code>{() => quantity++}</code>
+      </p>
+      <div class="slds-box slds-m-bottom_x-small">
+        <p>Quantity: {quantity}</p>
+      </div>
+      <lightning-button-group>
+        <lightning-button onclick="{() => quantity++}" label="Add (+1)"></lightning-button>
+        <lightning-button onclick="{() => quantity--}" label="Remove (-1)"></lightning-button>
+        <lightning-button onclick="{() => quantity = 0}" label="Reset" variant="destructive"></lightning-button>
+      </lightning-button-group>
+    </div>
+
+    <!-- Extra: Arithmetic & String concatenation -->
+    <hr />
+    <div class="slds-p-around_medium">
+      <h2 class="slds-text-heading_small slds-m-bottom_x-small">5. Arithmetic & String Expressions</h2>
+      <div class="slds-box">
+        <p>Quantity x 2 = {quantity * 2}</p>
+        <p>{'Quantity is: ' + quantity}</p>
+      </div>
+    </div>
+
+  </lightning-card>
+</template>
