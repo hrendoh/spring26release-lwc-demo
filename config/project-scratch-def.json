@@ -1,0 +1,18 @@
+{
+  "orgName": "Spring '26 Release Developer Edition",
+  "edition": "Developer",
+  "release": "preview",
+  "features": [
+    "CustomerDataPlatform",
+    "CustomerDataPlatformLite",
+    "Einstein1AIPlatform"
+  ],
+  "settings": {
+    "einsteinGptSettings": {
+      "enableEinsteinGptPlatform": true
+    },
+    "customerDataPlatformSettings": {
+      "enableCustomerDataPlatform": true
+    }
+  }
+}
