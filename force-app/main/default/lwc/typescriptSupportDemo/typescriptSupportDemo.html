@@ -1,0 +1,16 @@
+<template>
+    <lightning-card title="TypeScript Support Demo" icon-name="custom:custom57">
+        <div class="slds-p-around_medium">
+            <p class="slds-m-bottom_small">Hello, {greeting}!</p>
+            <lightning-input type="text" label="Name" placeholder="Enter a name"></lightning-input>
+            <lightning-button label="{buttonLabel}" onclick="{handleClick}" variant="brand" class="slds-m-top_small"></lightning-button>
+            <lightning-combobox
+                label="Or select a name"
+                options="{comboboxOptions}"
+                onchange="{handleComboboxChange}"
+                placeholder="Choose a name"
+                class="slds-m-top_small"
+            ></lightning-combobox>
+        </div>
+    </lightning-card>
+</template>

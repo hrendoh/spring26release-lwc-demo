@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "moduleResolution": "node",
+    "experimentalDecorators": false,
+    "baseUrl": ".",
+    "paths": {
+      "c/*": ["*"]
+    }
+  },
+  "include": ["**/*.ts", "../../../../types/salesforce.d.ts"],
+  "exclude": ["**/__tests__/**"]
+}

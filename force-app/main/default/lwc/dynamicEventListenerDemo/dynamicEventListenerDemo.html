@@ -1,0 +1,54 @@
+<template>
+  <lightning-card title="Dynamic Event Listeners Demo (lwc:on)" icon-name="custom:custom18">
+
+    <!-- Description -->
+    <div class="slds-p-around_medium">
+      <p class="slds-m-bottom_small">
+        <code>lwc:on</code> ディレクティブを使って、子コンポーネントのカスタムイベントを動的にリッスンします。
+      </p>
+    </div>
+
+    <hr />
+
+    <!-- Child Component with lwc:on -->
+    <div class="slds-p-around_medium">
+      <h2 class="slds-text-heading_small slds-m-bottom_x-small">Child Component</h2>
+      <c-dynamic-event-child
+        name="Alice"
+        age="30"
+        lwc:on="{childEventHandlers}"
+      ></c-dynamic-event-child>
+
+      <!-- Message Display -->
+      <template lwc:if="{message}">
+        <div class="slds-box slds-theme_success slds-p-around_small slds-m-top_small">
+          <p>{message}</p>
+        </div>
+      </template>
+    </div>
+
+    <hr />
+
+    <!-- Code Example -->
+    <div class="slds-p-around_medium">
+      <h2 class="slds-text-heading_small slds-m-bottom_x-small">Code</h2>
+      <p class="slds-m-bottom_x-small">HTML:</p>
+      <p class="slds-m-bottom_x-small">
+        <code>&lt;c-dynamic-event-child lwc:on=&#123;childEventHandlers&#125;&gt;&lt;/c-dynamic-event-child&gt;</code>
+      </p>
+      <p class="slds-m-bottom_x-small slds-m-top_small">JavaScript:</p>
+      <div class="slds-box">
+        <pre>get childEventHandlers() &#123;
+  return &#123;
+    loaded: this.handleLoaded,
+    action: this.handleAction,
+  &#125;;
+&#125;</pre>
+      </div>
+      <p class="slds-text-color_weak slds-m-top_small">
+        lwc:on にオブジェクトを渡すと、キーがイベント名、値がハンドラー関数として子コンポーネントのイベントリスナーが登録されます。
+      </p>
+    </div>
+
+  </lightning-card>
+</template>

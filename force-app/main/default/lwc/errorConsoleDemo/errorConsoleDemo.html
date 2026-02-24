@@ -1,0 +1,47 @@
+<template>
+  <lightning-card title="Error Console Demo" icon-name="custom:custom33">
+
+    <div class="slds-p-around_medium">
+      <p class="slds-m-bottom_small">
+        ボタンを押すと意図的にエラーが発生します。Lightning エラーコンソールでエラー内容を確認できます。
+      </p>
+    </div>
+
+    <hr />
+
+    <div class="slds-p-around_medium">
+      <h2 class="slds-text-heading_small slds-m-bottom_x-small">TypeError</h2>
+      <p class="slds-m-bottom_x-small">undefined のプロパティにアクセス</p>
+      <lightning-button
+        label="Throw TypeError"
+        onclick="{throwTypeError}"
+        variant="destructive"
+      ></lightning-button>
+    </div>
+
+    <hr />
+
+    <div class="slds-p-around_medium">
+      <h2 class="slds-text-heading_small slds-m-bottom_x-small">ReferenceError</h2>
+      <p class="slds-m-bottom_x-small">未定義の変数を参照</p>
+      <lightning-button
+        label="Throw ReferenceError"
+        onclick="{throwReferenceError}"
+        variant="destructive"
+      ></lightning-button>
+    </div>
+
+    <hr />
+
+    <div class="slds-p-around_medium">
+      <h2 class="slds-text-heading_small slds-m-bottom_x-small">Custom Error</h2>
+      <p class="slds-m-bottom_x-small">throw new Error() でカスタムエラーを送出</p>
+      <lightning-button
+        label="Throw Custom Error"
+        onclick="{throwCustomError}"
+        variant="destructive"
+      ></lightning-button>
+    </div>
+
+  </lightning-card>
+</template>

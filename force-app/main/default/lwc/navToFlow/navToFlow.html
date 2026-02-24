@@ -1,0 +1,43 @@
+<template>
+    <lightning-card title="Navigate to Flow Demo (standard__flow)" icon-name="standard:flow">
+        <div class="slds-p-around_medium">
+            <p class="slds-m-bottom_small">
+                Spring '26 で追加された <code>standard__flow</code> PageReference タイプを使って、LWC からフローにナビゲートするデモです。
+            </p>
+        </div>
+
+        <hr />
+
+        <div class="slds-p-around_medium">
+            <h2 class="slds-text-heading_small slds-m-bottom_x-small">Launch Flow</h2>
+            <p class="slds-m-bottom_x-small">フローを直接起動します。</p>
+            <lightning-button
+                label="Launch Flow"
+                variant="brand"
+                onclick="{navigateToFlow}"
+            ></lightning-button>
+        </div>
+
+        <hr />
+
+        <div class="slds-p-around_medium">
+            <h2 class="slds-text-heading_small slds-m-bottom_x-small">Launch Flow with Input</h2>
+            <p class="slds-m-bottom_x-small">入力変数（userName = "Trailblazer"）を渡してフローを起動します。</p>
+            <lightning-button
+                label="Launch Flow with Input"
+                onclick="{navigateToFlowWithInput}"
+            ></lightning-button>
+        </div>
+
+        <hr />
+
+        <div class="slds-p-around_medium">
+            <h2 class="slds-text-heading_small slds-m-bottom_x-small">Generate Flow URL</h2>
+            <p class="slds-m-bottom_x-small">フローの URL を生成してアラートで表示します。</p>
+            <lightning-button
+                label="Generate Flow URL"
+                onclick="{generateFlowUrl}"
+            ></lightning-button>
+        </div>
+    </lightning-card>
+</template>
