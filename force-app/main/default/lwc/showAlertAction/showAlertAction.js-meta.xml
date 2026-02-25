@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__FlowAction</target>
+    </targets>
+    <masterLabel>Show Alert Action</masterLabel>
+    <description>A local action that displays a LightningAlert with a message from the Flow</description>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowAction">
+            <property name="message" type="String" label="Message" role="inputOnly" description="The message to display in the alert" />
+            <property name="title" type="String" label="Title" role="inputOnly" description="The title of the alert dialog" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

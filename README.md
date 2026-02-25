@@ -127,7 +127,7 @@ Lightning コンポーネントのランタイムエラーを画面上で確認�
 
 ### 5. [フローへのナビゲーション (standard__flow)](https://help.salesforce.com/s/articleView?id=release-notes.rn_lc_navigate_to_flow.htm&release=260&type=5) - `navToFlow`
 
-Spring '26 で追加された `standard__flow` PageReference タイプを使い、LWC からスクリーンフローにナビゲートするデモです。[lwc-recipes の PR #1082](https://github.com/trailheadapps/lwc-recipes/pull/1082) をベースにしています。
+Spring '26 で追加された `standard__flow` PageReference タイプを使い、LWC から画面フローにナビゲートするデモです。[lwc-recipes の PR #1082](https://github.com/trailheadapps/lwc-recipes/pull/1082) をベースにしています。
 
 **紹介する機能:**
 - **Launch Flow** - `NavigationMixin.Navigate` でフローを直接起動
@@ -152,7 +152,52 @@ this[NavigationMixin.Navigate]({
 - LWC: `force-app/main/default/lwc/navToFlow/`
 - Flow: `force-app/main/default/flows/SimpleGreetingFlow.flow-meta.xml`
 
-### 6. [LWS Trusted Mode の廃止](https://help.salesforce.com/s/articleView?id=release-notes.rn_lc_lws_trusted_mode_discontinued.htm&release=260&type=5)（解説のみ）
+### 6. [LWC ローカルアクション](https://help.salesforce.com/s/articleView?id=release-notes.rn_lc_lwc_local_actions.htm&release=260&type=5) - `showAlertAction`
+
+Screen Flow 内でサーバーラウンドトリップなしにクライアントサイド JavaScript を実行できる「ローカルアクション」のデモです。Flow から受け取ったタイトルとメッセージを `window.alert()` で表示します。
+
+**紹介する機能:**
+- `lightning__FlowAction` ターゲットによるローカルアクションの定義
+- `@api invoke()` メソッドで Flow ランタイムから呼び出される処理を実装
+- `role="inputOnly"` プロパティで Flow → LWC への一方向データ受け渡し
+
+**コード例:**
+```javascript
+// showAlertAction.js
+import { api, LightningElement } from "lwc";
+
+export default class ShowAlertAction extends LightningElement {
+    @api message;
+    @api title;
+
+    @api
+    async invoke() {
+        window.alert(
+            (this.title || "Alert") + "\n\n" + (this.message || "No message provided")
+        );
+    }
+}
+```
+```xml
+<!-- showAlertAction.js-meta.xml（抜粋） -->
+<targetConfig targets="lightning__FlowAction">
+    <property name="message" type="String" label="Message" role="inputOnly" />
+    <property name="title" type="String" label="Title" role="inputOnly" />
+</targetConfig>
+```
+
+**動作確認:**
+1. `npm run push` でデプロイ
+2. アプリケーションランチャーから「Local Action Demo Flow」を検索して実行
+3. タイトルとメッセージを入力して「Next」を押すと、ローカルアクションがアラートを表示
+
+**ソース:**
+- LWC: `force-app/main/default/lwc/showAlertAction/`
+- Flow: `force-app/main/default/flows/LocalActionDemoFlow.flow-meta.xml`
+
+**参考:** [Create Flow Local Actions Using Lightning Web Components](https://developer.salesforce.com/docs/platform/lwc/guide/use-flow-local-actions.html)
+
+### 7. [LWS Trusted Mode の廃止](https://help.salesforce.com/s/articleView?id=release-notes.rn_lc_lws_trusted_mode_discontinued.htm&release=260&type=5)（解説のみ）
 
 Spring '26 より、Lightning Web Security (LWS) の Trusted Mode が新規に有効化されなくなりました。
 
